@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-label="Animated ASCII Christmas Tree">
+  <defs>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.2" result="blur1" />
+      <feGaussianBlur stdDeviation="5" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .bg { fill: #0f0f23; stroke: #252548; stroke-width: 1; }
+    .mask { fill: #0f0f23; }
+    text {
+      font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      font-size: 17px;
+      user-select: none;
+    }
+
+    /* Base static tree palette */
+    .c-g { fill: #009900; }
+    .c-G { fill: #00bb22; }
+    .c-n { fill: #9b715b; }
+    .c-i { fill: #ccccff; }
+    .c-r { fill: #dd3333; }
+    .c-c { fill: #44bbff; }
+    .c-y { fill: #ffcc33; }
+    .off { fill: #1d4d1d; }
+    .h   { fill: none; }
+
+    /* Star topper */
+    .star-core {
+      animation: star-pulse 1.6s steps(1, end) infinite;
+    }
+    .ray-a {
+      animation: ray-blink 1.6s steps(1, end) infinite;
+    }
+    .ray-b {
+      animation: ray-blink 1.6s steps(1, end) -0.8s infinite;
+    }
+
+    @keyframes star-pulse {
+      0%  { fill: #ffff66; }
+      25% { fill: #ffffff; }
+      50% { fill: #ffcc33; }
+      75% { fill: #ffff99; }
+    }
+    @keyframes ray-blink {
+      0%  { fill: #ffff66; fill-opacity: 1; }
+      50% { fill: #ffff66; fill-opacity: 0; }
+    }
+
+    /* Four staggered AoC-style blinking light groups */
+    .g1 { animation: blink-g1 2.4s steps(1, end) infinite; }
+    .g2 { animation: blink-g2 2.4s steps(1, end) infinite; }
+    .g3 { animation: blink-g3 2.4s steps(1, end) infinite; }
+    .g4 { animation: blink-g4 2.4s steps(1, end) infinite; }
+
+    @keyframes blink-g1 {
+      0%  { fill: #ff3333; fill-opacity: 1; }
+      25% { fill: #ff3333; fill-opacity: 0; }
+      50% { fill: #ffff66; fill-opacity: 1; }
+      75% { fill: #44ddff; fill-opacity: 1; }
+    }
+    @keyframes blink-g2 {
+      0%  { fill: #44ddff; fill-opacity: 1; }
+      25% { fill: #ff55cc; fill-opacity: 1; }
+      50% { fill: #ff55cc; fill-opacity: 0; }
+      75% { fill: #ff3333; fill-opacity: 1; }
+    }
+    @keyframes blink-g3 {
+      0%  { fill: #ffff66; fill-opacity: 0; }
+      25% { fill: #ffff66; fill-opacity: 1; }
+      50% { fill: #ff3333; fill-opacity: 1; }
+      75% { fill: #55ff55; fill-opacity: 1; }
+    }
+    @keyframes blink-g4 {
+      0%  { fill: #ff55cc; fill-opacity: 1; }
+      25% { fill: #44ddff; fill-opacity: 1; }
+      50% { fill: #55ff55; fill-opacity: 1; }
+      75% { fill: #55ff55; fill-opacity: 0; }
+    }
+
+    /* Falling snow snapped row-by-row behind the tree */
+    .snow {
+      fill: #99aaff;
+      opacity: 0.72;
+      animation-name: snowfall;
+      animation-timing-function: steps(16, end);
+      animation-iteration-count: infinite;
+    }
+    @keyframes snowfall {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(320px); }
+    }
+  </style>
+
+  <!-- Night sky background -->
+  <rect class="bg" x="0.5" y="0.5" width="479" height="391" rx="10" />
+
+  <!-- Falling snow layer (behind tree) -->
+  <g id="snow">
+    <text class="snow" x="34"  y="30" style="animation-duration:5.6s;animation-delay:-0.5s;">*</text>
+    <text class="snow" x="78"  y="30" style="animation-duration:6.4s;animation-delay:-3.1s;">.</text>
+    <text class="snow" x="126" y="30" style="animation-duration:5.2s;animation-delay:-1.8s;">+</text>
+    <text class="snow" x="178" y="30" style="animation-duration:7.0s;animation-delay:-4.4s;">*</text>
+    <text class="snow" x="302" y="30" style="animation-duration:6.0s;animation-delay:-2.2s;">.</text>
+    <text class="snow" x="354" y="30" style="animation-duration:5.4s;animation-delay:-0.9s;">*</text>
+    <text class="snow" x="402" y="30" style="animation-duration:6.8s;animation-delay:-3.7s;">+</text>
+    <text class="snow" x="442" y="30" style="animation-duration:5.0s;animation-delay:-2.6s;">.</text>
+  </g>
+
+  <!-- Opaque tree silhouette mask so snow falls behind branches & presents -->
+  <polygon class="mask" points="240,60 142,315 338,315" />
+  <rect class="mask" x="128" y="315" width="224" height="62" />
+
+  <!-- Static ASCII tree, trunk, presents, and dim unlit bulbs -->
+  <g id="tree" text-anchor="middle">
+    <text x="240" y="70"  xml:space="preserve"><tspan class="c-G">/^\</tspan></text>
+    <text x="240" y="90"  xml:space="preserve"><tspan class="c-g">/ </tspan><tspan class="off">o</tspan><tspan class="c-g"> \</tspan></text>
+    <text x="240" y="110" xml:space="preserve"><tspan class="c-g">/</tspan><tspan class="off">*</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">o</tspan><tspan class="c-g">\</tspan></text>
+    <text x="240" y="130" xml:space="preserve"><tspan class="c-g">/</tspan><tspan class="off">o</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">*</tspan><tspan class="c-g"> </tspan><tspan class="off">o</tspan><tspan class="c-g">\</tspan></text>
+    <text x="240" y="150" xml:space="preserve"><tspan class="c-g">/__</tspan><tspan class="off">@</tspan><tspan class="c-g">___</tspan><tspan class="off">@</tspan><tspan class="c-g">__\</tspan></text>
+    <text x="240" y="170" xml:space="preserve"><tspan class="c-g">/ </tspan><tspan class="off">*</tspan><tspan class="c-g"> . </tspan><tspan class="off">o</tspan><tspan class="c-g"> \</tspan></text>
+    <text x="240" y="190" xml:space="preserve"><tspan class="c-g">/</tspan><tspan class="off">o</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">*</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">o</tspan><tspan class="c-g">\</tspan></text>
+    <text x="240" y="210" xml:space="preserve"><tspan class="c-g">/ </tspan><tspan class="off">*</tspan><tspan class="c-g"> </tspan><tspan class="off">o</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">*</tspan><tspan class="c-g"> </tspan><tspan class="off">o</tspan><tspan class="c-g"> \</tspan></text>
+    <text x="240" y="230" xml:space="preserve"><tspan class="c-g">/__</tspan><tspan class="off">@</tspan><tspan class="c-g">___</tspan><tspan class="off">@</tspan><tspan class="c-g">___</tspan><tspan class="off">@</tspan><tspan class="c-g">__\</tspan></text>
+    <text x="240" y="250" xml:space="preserve"><tspan class="c-g">/ </tspan><tspan class="off">o</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">*</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">o</tspan><tspan class="c-g"> \</tspan></text>
+    <text x="240" y="270" xml:space="preserve"><tspan class="c-g">/ </tspan><tspan class="off">*</tspan><tspan class="c-g">  </tspan><tspan class="off">o</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">*</tspan><tspan class="c-g">  </tspan><tspan class="off">o</tspan><tspan class="c-g"> \</tspan></text>
+    <text x="240" y="290" xml:space="preserve"><tspan class="c-g">/ </tspan><tspan class="off">o</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">*</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">o</tspan><tspan class="c-g"> ~ </tspan><tspan class="off">*</tspan><tspan class="c-g"> \</tspan></text>
+    <text x="240" y="310" xml:space="preserve"><tspan class="c-g">/__</tspan><tspan class="off">@</tspan><tspan class="c-g">___</tspan><tspan class="off">@</tspan><tspan class="c-g">___</tspan><tspan class="off">@</tspan><tspan class="c-g">___</tspan><tspan class="off">@</tspan><tspan class="c-g">__\</tspan></text>
+    <text x="240" y="330" xml:space="preserve"><tspan class="c-r">.---.</tspan><tspan class="h">  </tspan><tspan class="c-n">|###|</tspan><tspan class="h">  </tspan><tspan class="c-c">.---.</tspan></text>
+    <text x="240" y="350" xml:space="preserve"><tspan class="c-i">.~~~</tspan><tspan class="c-r">| </tspan><tspan class="c-y">+</tspan><tspan class="c-r"> |</tspan><tspan class="c-i">~~</tspan><tspan class="c-n">|###|</tspan><tspan class="c-i">~~</tspan><tspan class="c-c">| </tspan><tspan class="c-y">#</tspan><tspan class="c-c"> |</tspan><tspan class="c-i">~~~.</tspan></text>
+    <text x="240" y="370" xml:space="preserve"><tspan class="c-i">..'   </tspan><tspan class="c-r">'---'</tspan><tspan class="h">  </tspan><tspan class="c-n">'---'</tspan><tspan class="h">  </tspan><tspan class="c-c">'---'</tspan><tspan class="c-i">   '..</tspan></text>
+  </g>
+
+  <!-- Glowing animated star & blinking lights (aligned 1:1 with base tree text) -->
+  <g id="lights" text-anchor="middle" filter="url(#glow)">
+    <text x="240" y="30"  xml:space="preserve"><tspan class="ray-b">\</tspan><tspan class="ray-a">|</tspan><tspan class="ray-b">/</tspan></text>
+    <text x="240" y="50"  xml:space="preserve"><tspan class="ray-a">-</tspan><tspan class="h"> </tspan><tspan class="star-core">*</tspan><tspan class="h"> </tspan><tspan class="ray-a">-</tspan></text>
+    <text x="240" y="90"  xml:space="preserve"><tspan class="h">/ </tspan><tspan class="g1">o</tspan><tspan class="h"> \</tspan></text>
+    <text x="240" y="110" xml:space="preserve"><tspan class="h">/</tspan><tspan class="g2">*</tspan><tspan class="h"> ~ </tspan><tspan class="g3">o</tspan><tspan class="h">\</tspan></text>
+    <text x="240" y="130" xml:space="preserve"><tspan class="h">/</tspan><tspan class="g4">o</tspan><tspan class="h"> ~ </tspan><tspan class="g1">*</tspan><tspan class="h"> </tspan><tspan class="g2">o</tspan><tspan class="h">\</tspan></text>
+    <text x="240" y="150" xml:space="preserve"><tspan class="h">/__</tspan><tspan class="g3">@</tspan><tspan class="h">___</tspan><tspan class="g4">@</tspan><tspan class="h">__\</tspan></text>
+    <text x="240" y="170" xml:space="preserve"><tspan class="h">/ </tspan><tspan class="g2">*</tspan><tspan class="h"> . </tspan><tspan class="g1">o</tspan><tspan class="h"> \</tspan></text>
+    <text x="240" y="190" xml:space="preserve"><tspan class="h">/</tspan><tspan class="g3">o</tspan><tspan class="h"> ~ </tspan><tspan class="g4">*</tspan><tspan class="h"> ~ </tspan><tspan class="g1">o</tspan><tspan class="h">\</tspan></text>
+    <text x="240" y="210" xml:space="preserve"><tspan class="h">/ </tspan><tspan class="g4">*</tspan><tspan class="h"> </tspan><tspan class="g2">o</tspan><tspan class="h"> ~ </tspan><tspan class="g3">*</tspan><tspan class="h"> </tspan><tspan class="g1">o</tspan><tspan class="h"> \</tspan></text>
+    <text x="240" y="230" xml:space="preserve"><tspan class="h">/__</tspan><tspan class="g1">@</tspan><tspan class="h">___</tspan><tspan class="g3">@</tspan><tspan class="h">___</tspan><tspan class="g2">@</tspan><tspan class="h">__\</tspan></text>
+    <text x="240" y="250" xml:space="preserve"><tspan class="h">/ </tspan><tspan class="g3">o</tspan><tspan class="h"> ~ </tspan><tspan class="g1">*</tspan><tspan class="h"> ~ </tspan><tspan class="g4">o</tspan><tspan class="h"> \</tspan></text>
+    <text x="240" y="270" xml:space="preserve"><tspan class="h">/ </tspan><tspan class="g2">*</tspan><tspan class="h">  </tspan><tspan class="g4">o</tspan><tspan class="h"> ~ </tspan><tspan class="g1">*</tspan><tspan class="h">  </tspan><tspan class="g3">o</tspan><tspan class="h"> \</tspan></text>
+    <text x="240" y="290" xml:space="preserve"><tspan class="h">/ </tspan><tspan class="g1">o</tspan><tspan class="h"> ~ </tspan><tspan class="g3">*</tspan><tspan class="h"> ~ </tspan><tspan class="g2">o</tspan><tspan class="h"> ~ </tspan><tspan class="g4">*</tspan><tspan class="h"> \</tspan></text>
+    <text x="240" y="310" xml:space="preserve"><tspan class="h">/__</tspan><tspan class="g4">@</tspan><tspan class="h">___</tspan><tspan class="g2">@</tspan><tspan class="h">___</tspan><tspan class="g3">@</tspan><tspan class="h">___</tspan><tspan class="g1">@</tspan><tspan class="h">__\</tspan></text>
+  </g>
+</svg>
